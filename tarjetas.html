@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detector de Tarjeta</title>
+    <link rel="stylesheet" href="styleT.css">
+</head>
+
+<body>
+
+    <div class="contenedor-todo">
+        <div class="contenedor-texto">
+            <h1>IDENTIFICADOR DE TARJETAS</h1>
+            VISA o MASTERCARD
+        </div>
+
+
+        <div class="contenedor-principal">
+
+            <!--numero de tarjeta -->
+            <div class="grupo-input">
+                <label for="numeroTarjeta">Numero de tarjeta</label>
+                <input type="text" id="numeroTarjeta" placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+
+            <!-- que tarjeta es-->
+            <div class="cajita-resultado" id="cajitaResultado">
+                <span id="textoResultado">?</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script src="scriptT.js"></script>
+</body>
+
+</html>

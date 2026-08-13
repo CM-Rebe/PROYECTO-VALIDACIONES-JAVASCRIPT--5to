@@ -1,0 +1,129 @@
+:root{
+  --matiz: 0; /* 0 = rojo*/
+  --color-detalle: hsl(var(--matiz), 80%, 50%);
+  --color-detalle-suave: hsl(var(--matiz), 80%, 92%);
+}
+
+*{
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body{
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+}
+
+.tarjeta{
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  text-align: center;
+  width: 340px;
+}
+
+.tarjeta h2{
+  margin-top: 0;
+  color: #333;
+}
+
+.tarjeta p{
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* contenedor casillas donde el usuario escribe cada número */
+.contenedor-casillas{
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+/* cada casilla individual del código */
+.casilla-codigo{
+  width: 40px;
+  height: 48px;
+  text-align: center;
+  font-size: 22px;
+  border: none;
+  border-bottom: 3px solid #999;
+  outline: none; /* el color del arcoíris se ve fluido. no atrasado */
+}
+
+/* cuando la casilla esta enfocada */
+.casilla-codigo:focus{
+  border-bottom: 3px solid var(--color-detalle);
+}
+
+/* cuando la casilla ya tiene un num escrito */
+.casilla-codigo.llena{
+  border-bottom: 3px solid var(--color-detalle);
+  color: var(--color-detalle);
+  font-weight: bold;
+}
+
+/* btn */
+.boton{
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 30px;
+  border: 2px solid #ccc;
+  background: #fff;
+  color: #aaa;
+  font-size: 16px;
+  cursor: not-allowed;
+  transition: background 0.3s ease; /* solo animamos el fondo*/
+}
+
+/* cuando todas las casillas están completas */
+.boton.activo{
+  border-color: var(--color-detalle);
+  color: var(--color-detalle);
+  cursor: pointer;
+}
+
+.boton.activo:hover{
+  background: var(--color-detalle-suave);
+}
+
+/* reenviar siempre disponible */
+.boton-secundario{
+  border-color: #ccc;
+  color: #555;
+  cursor: pointer;
+}
+.boton-secundario:hover{
+  background: #f5f5f5;
+}
+
+/* enlace del cancelar */
+.enlace-cancelar{
+  display: inline-block;
+  margin-top: 5px;
+  color: #888;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* mensaje de estado (corr, incorr, easter egg) */
+.mensaje-estado{
+  margin-top: 15px;
+  font-size: 14px;
+  min-height: 18px;
+  font-weight: bold;
+}
+
+/* color mensajes */
+.mensaje-estado.correcto{ color: #2e7d32; }
+.mensaje-estado.incorrecto{ color: #c62828; }
+.mensaje-estado.especial{ color: var(--color-detalle); }
